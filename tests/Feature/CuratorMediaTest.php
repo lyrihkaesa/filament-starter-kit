@@ -8,10 +8,13 @@ use App\Models\CuratorMedia;
 use App\Models\Permission;
 use App\Models\Post;
 use App\Models\User;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\PermissionRegistrar;
+
+use function Pest\Laravel\mock;
 
 beforeEach(function (): void {
     app()->make(PermissionRegistrar::class)->forgetCachedPermissions();
@@ -201,4 +204,28 @@ it('generates correct url based on visibility', function (): void {
     expect($privateMedia->url)->toBe(Storage::disk('s3')->temporaryUrl('test-private.jpg', now()->addMinutes(60)));
 
     Date::setTestNow();
+});
+
+it('falls back to storage url when temporaryUrl throws for private media', function (): void {
+    $privateMedia = CuratorMedia::factory()->create([
+        'disk' => 'no_temp_url',
+        'privacy' => Privacy::PRIVATE,
+        'path' => 'private/test-fallback.jpg',
+    ]);
+
+    $filesystem = mock(FilesystemAdapter::class);
+    $filesystem->shouldReceive('temporaryUrl')
+        ->once()
+        ->andThrow(new RuntimeException('Temporary URLs are not supported.'));
+    $filesystem->shouldReceive('url')
+        ->once()
+        ->with('private/test-fallback.jpg')
+        ->andReturn('/storage/private/test-fallback.jpg');
+
+    Storage::shouldReceive('disk')
+        ->once()
+        ->with('no_temp_url')
+        ->andReturn($filesystem);
+
+    expect($privateMedia->url)->toBe('/storage/private/test-fallback.jpg');
 });

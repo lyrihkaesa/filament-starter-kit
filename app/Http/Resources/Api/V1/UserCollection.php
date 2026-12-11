@@ -13,6 +13,12 @@ use Illuminate\Support\Collection;
 
 final class UserCollection extends ResourceCollection
 {
+    private const array DEFAULT_ITEM_CAPABILITIES = [
+        'view' => false,
+        'update' => false,
+        'delete' => false,
+    ];
+
     public $collects = UserResource::class;
 
     /**
@@ -54,11 +60,7 @@ final class UserCollection extends ResourceCollection
                 $key = is_scalar($routeKey) ? (string) $routeKey : '';
 
                 return $resource
-                    ->withCapabilities($this->itemCapabilities[$key] ?? [
-                        'view' => false,
-                        'update' => false,
-                        'delete' => false,
-                    ])
+                    ->withCapabilities($this->itemCapabilities[$key] ?? self::DEFAULT_ITEM_CAPABILITIES)
                     ->toArray($request);
             })
             ->all();
