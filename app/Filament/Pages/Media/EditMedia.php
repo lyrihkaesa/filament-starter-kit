@@ -12,10 +12,12 @@ use App\Models\User;
 use Awcodes\Curator\Resources\Media\Pages\EditMedia as BaseEditMedia;
 use Filament\Actions\Action;
 use Illuminate\Contracts\Support\Htmlable;
+use Override;
 
 // @codeCoverageIgnoreStart
 final class EditMedia extends BaseEditMedia
 {
+    #[Override]
     protected static string $resource = MediaResource::class;
 
     /**

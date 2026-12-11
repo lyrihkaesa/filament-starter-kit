@@ -8,12 +8,14 @@ use App\Enums\Privacy;
 use App\Models\CuratorMedia;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Override;
 
 /**
  * @extends Factory<CuratorMedia>
  */
 final class CuratorMediaFactory extends Factory
 {
+    #[Override]
     protected $model = CuratorMedia::class;
 
     public function definition(): array

@@ -13,13 +13,16 @@ use Filament\Notifications\Notification;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Illuminate\Validation\ValidationException;
+use Override;
 
 final class Login extends \Filament\Auth\Pages\Login
 {
     public bool $showRestoreAccountHint = false;
 
+    #[Override]
     protected static string $layout = 'layouts.auth';
 
+    #[Override]
     protected string $view = 'filament.pages.auth.login';
 
     public function mount(): void

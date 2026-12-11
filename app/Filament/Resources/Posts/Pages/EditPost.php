@@ -11,9 +11,11 @@ use App\Models\Post;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 final class EditPost extends EditRecord
 {
+    #[Override]
     protected static string $resource = PostResource::class;
 
     protected function getHeaderActions(): array

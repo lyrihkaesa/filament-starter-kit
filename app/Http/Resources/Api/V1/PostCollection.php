@@ -10,6 +10,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 use Illuminate\Support\Collection;
+use Override;
 
 final class PostCollection extends ResourceCollection
 {
@@ -19,6 +20,7 @@ final class PostCollection extends ResourceCollection
         'delete' => false,
     ];
 
+    #[Override]
     public $collects = PostResource::class;
 
     /**

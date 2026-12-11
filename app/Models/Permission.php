@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Override;
 use Spatie\Permission\Models\Permission as SpatiePermission;
 
 #[WithoutIncrementing]
@@ -23,14 +24,18 @@ final class Permission extends SpatiePermission
      *
      * @var string
      */
+    #[Override]
     protected $keyType = 'string';
 
     /**
      * The attributes that should be cast.
      *
-     * @var array<string, string>
+     * @return array<string, string>
      */
-    protected $casts = [
-        'id' => 'string',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'id' => 'string',
+        ];
+    }
 }

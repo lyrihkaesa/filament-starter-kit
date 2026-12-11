@@ -8,6 +8,7 @@ namespace App\Models;
 use App\Actions\Media\DeleteAllMediaUsagesAction;
 use App\Actions\Media\SyncMediaUsageAction;
 use BezhanSalleh\FilamentShield\Traits\HasPanelShield;
+use Carbon\CarbonImmutable;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasAvatar;
@@ -21,10 +22,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
+use Override;
 use Spatie\Activitylog\Models\Concerns\HasActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Permission\Traits\HasRoles;
@@ -35,10 +36,10 @@ use Spatie\Permission\Traits\HasRoles;
  * @property string $email
  * @property ?string $avatar_curator_id
  * @property ?string $locale
- * @property ?Carbon $deleted_at
- * @property ?Carbon $email_verified_at
- * @property ?Carbon $created_at
- * @property ?Carbon $updated_at
+ * @property ?CarbonImmutable $deleted_at
+ * @property ?CarbonImmutable $email_verified_at
+ * @property ?CarbonImmutable $created_at
+ * @property ?CarbonImmutable $updated_at
  */
 #[Guarded(['id'])]
 #[Hidden([
@@ -65,6 +66,7 @@ final class User extends Authenticatable implements FilamentUser, HasAvatar
      *
      * @var string
      */
+    #[Override]
     protected $keyType = 'string';
 
     public function getActivitylogOptions(): LogOptions

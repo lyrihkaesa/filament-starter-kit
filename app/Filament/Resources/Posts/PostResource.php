@@ -20,17 +20,22 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 use UnitEnum;
 
 // @codeCoverageIgnoreStart
 final class PostResource extends Resource
 {
+    #[Override]
     protected static ?string $model = Post::class;
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'title';
 
+    #[Override]
     protected static UnitEnum|string|null $navigationGroup = 'Content Management';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
     public static function getGloballySearchableAttributes(): array

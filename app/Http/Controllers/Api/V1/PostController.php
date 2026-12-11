@@ -46,7 +46,7 @@ final class PostController
             'create' => $this->canPerform($user, 'posts:create', 'create'),
         ];
 
-        return (new PostCollection($posts))
+        return new PostCollection($posts)
             ->withCapabilities($itemCapabilities, $collectionCapabilities)
             ->additional([
                 'message' => 'Posts retrieved successfully.',
@@ -110,7 +110,7 @@ final class PostController
 
     private function postResponse(User $authUser, Post $post, string $message, int $status = Response::HTTP_OK): JsonResponse
     {
-        return (new PostResource($post))
+        return new PostResource($post)
             ->withCapabilities($this->capabilitiesForPost($authUser, $post))
             ->additional([
                 'message' => $message,

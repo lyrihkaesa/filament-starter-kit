@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 #[Fillable([
     'user_id',
@@ -31,5 +32,6 @@ final class TemporaryUpload extends Model
 
     use HasUuids;
 
+    #[Override]
     protected $keyType = 'string';
 }

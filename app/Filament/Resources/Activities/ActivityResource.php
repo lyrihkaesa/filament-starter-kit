@@ -26,16 +26,20 @@ use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use Override;
 use stdClass;
 use UnitEnum;
 
 // @codeCoverageIgnoreStart
 final class ActivityResource extends Resource
 {
+    #[Override]
     protected static ?string $model = Activity::class;
 
+    #[Override]
     protected static UnitEnum|string|null $navigationGroup = 'System Management';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Clock;
 
     public static function getNavigationGroup(): string
@@ -211,14 +215,7 @@ final class ActivityResource extends Resource
                                     if ($oldVal === $newVal) {
                                         continue;
                                     }
-
-                                    $isSensitive = false;
-                                    foreach ($sensitiveKeys as $sensitive) {
-                                        if (str_contains(mb_strtolower($key), $sensitive)) {
-                                            $isSensitive = true;
-                                            break;
-                                        }
-                                    }
+                                    $isSensitive = array_any($sensitiveKeys, fn (string $sensitive): bool => str_contains(mb_strtolower($key), $sensitive));
 
                                     if ($isSensitive) {
                                         $oldVal = ($oldVal === '-') ? '-' : '********';

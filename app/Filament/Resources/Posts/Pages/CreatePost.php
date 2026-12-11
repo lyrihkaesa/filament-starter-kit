@@ -8,9 +8,11 @@ use App\Actions\Posts\CreatePostAction;
 use App\Filament\Resources\Posts\PostResource;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 final class CreatePost extends CreateRecord
 {
+    #[Override]
     protected static string $resource = PostResource::class;
 
     protected function handleRecordCreation(array $data): Model

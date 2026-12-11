@@ -43,7 +43,7 @@ final class UserController
             'create' => $this->canPerform($user, 'users:create', 'create'),
         ];
 
-        return (new UserCollection($users))
+        return new UserCollection($users)
             ->withCapabilities($itemCapabilities, $collectionCapabilities)
             ->additional([
                 'message' => 'Users retrieved successfully.',
@@ -91,7 +91,7 @@ final class UserController
 
     private function userResponse(User $authUser, User $subjectUser, string $message, int $status = Response::HTTP_OK): JsonResponse
     {
-        return (new UserResource($subjectUser))
+        return new UserResource($subjectUser)
             ->withCapabilities($this->capabilitiesForUser($authUser, $subjectUser))
             ->additional([
                 'message' => $message,

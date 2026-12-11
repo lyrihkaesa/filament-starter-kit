@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\WithoutIncrementing;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Override;
 use Spatie\Activitylog\Models\Activity as SpatieActivity;
 
 #[WithoutIncrementing]
@@ -23,6 +24,7 @@ final class Activity extends SpatieActivity
      *
      * @var string
      */
+    #[Override]
     protected $keyType = 'string';
 
     /**

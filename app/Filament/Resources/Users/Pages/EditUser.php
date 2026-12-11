@@ -14,9 +14,11 @@ use Filament\Actions\RestoreAction;
 use Filament\Actions\ViewAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 final class EditUser extends EditRecord
 {
+    #[Override]
     protected static string $resource = UserResource::class;
 
     protected function getHeaderActions(): array

@@ -8,11 +8,14 @@ use App\Actions\Auth\RestoreAccountAction;
 use Filament\Notifications\Notification;
 use Filament\Pages\SimplePage;
 use Illuminate\Http\Request;
+use Override;
 
 final class RestoreAccount extends SimplePage
 {
+    #[Override]
     protected static string $layout = 'layouts.auth';
 
+    #[Override]
     protected string $view = 'filament.pages.auth.restore-account';
 
     public function mount(Request $request, RestoreAccountAction $action): void

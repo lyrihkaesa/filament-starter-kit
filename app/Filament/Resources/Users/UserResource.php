@@ -21,17 +21,22 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Override;
 use UnitEnum;
 
 // @codeCoverageIgnoreStart
 final class UserResource extends Resource
 {
+    #[Override]
     protected static ?string $model = User::class;
 
+    #[Override]
     protected static ?string $recordTitleAttribute = 'name';
 
+    #[Override]
     protected static UnitEnum|string|null $navigationGroup = 'System Management';
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Users;
 
     public static function getGloballySearchableAttributes(): array

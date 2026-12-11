@@ -43,7 +43,7 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton(ImageManager::class, function (): ImageManager {
+        $this->app->singleton(function (): ImageManager {
             /** @var class-string<DriverInterface> $driver */
             $driver = config('image.driver', Driver::class);
 
@@ -70,7 +70,7 @@ final class AppServiceProvider extends ServiceProvider
                 return true;
             }
 
-            return $user !== null && ($user->hasRole('super_admin') || $user->email === 'admin@example.com');
+            return $user instanceof User && ($user->hasRole('super_admin') || $user->email === 'admin@example.com');
         });
 
         // 🌐 Laravel Head: Konfigurasi default document head & SEO metadata

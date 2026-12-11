@@ -9,10 +9,12 @@ use App\Filament\Curator\Pages\ListMedia;
 use App\Filament\Pages\Media\EditMedia;
 use Awcodes\Curator\Resources\Media\MediaResource as BaseMediaResource;
 use Filament\Tables\Table;
+use Override;
 
 // @codeCoverageIgnoreStart
 final class MediaResource extends BaseMediaResource
 {
+    #[Override]
     protected static ?string $recordTitleAttribute = 'name';
 
     public static function getNavigationGroup(): string

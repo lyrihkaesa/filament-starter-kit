@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Override;
 use Throwable;
 
 /**
@@ -56,6 +57,7 @@ final class CuratorMedia extends Media
     use HasUuids;
     use SoftDeletes;
 
+    #[Override]
     protected $keyType = 'string';
 
     /**

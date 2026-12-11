@@ -21,14 +21,14 @@ final class PostFactory extends Factory
      */
     public function definition(): array
     {
-        $title = $this->faker->sentence();
-        $isPublished = $this->faker->boolean();
+        $title = fake()->sentence();
+        $isPublished = fake()->boolean();
 
         return [
             'title' => $title,
             'slug' => Str::slug($title),
-            'content' => $this->faker->paragraphs(3, true),
-            'published_at' => $isPublished ? $this->faker->dateTimeBetween('-1 year', 'now') : null,
+            'content' => fake()->paragraphs(3, true),
+            'published_at' => $isPublished ? fake()->dateTimeBetween('-1 year', 'now') : null,
             'author_id' => User::factory(),
             'thumbnail' => null,
         ];

@@ -22,9 +22,9 @@ final class TemporaryUploadFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'session_id' => $this->faker->uuid(),
+            'session_id' => fake()->uuid(),
             'disk' => 'uploads_tmp',
-            'path' => 'tmp/uploads/profile_avatar/'.$this->faker->uuid().'.jpg',
+            'path' => 'tmp/uploads/profile_avatar/'.fake()->uuid().'.jpg',
             'file_name' => 'avatar.jpg',
             'mime_type' => 'image/jpeg',
             'size' => 1024,

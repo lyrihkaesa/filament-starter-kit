@@ -6,14 +6,17 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\GeneratorCommand;
+use Override;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
 #[Description('Generate action class(es) for a model or a custom action')]
 final class MakeActionCommand extends GeneratorCommand
 {
+    #[Override]
     protected $name = 'make:action';
 
+    #[Override]
     protected $type = 'Action';
 
     public function handle(): bool|null|int

@@ -93,7 +93,7 @@ final class AuthController
 
         $updatedUser = $action->handle($user, $data);
 
-        return (new UserResource($updatedUser))
+        return new UserResource($updatedUser)
             ->additional([
                 'message' => 'Profile updated successfully.',
             ])
@@ -104,7 +104,7 @@ final class AuthController
     {
         throw_unless($user->tokenCan('profile:read'), AuthorizationException::class, 'Missing required token ability.');
 
-        return (new UserResource($user))
+        return new UserResource($user)
             ->additional([
                 'message' => 'Authenticated user retrieved successfully.',
             ])
