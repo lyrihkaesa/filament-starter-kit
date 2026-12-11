@@ -7,6 +7,7 @@ namespace Tests\Feature\Filament;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Filament\Resources\Users\Pages\ViewUser;
 use App\Models\CuratorMedia;
 use App\Models\Role;
 use App\Models\User;
@@ -125,3 +126,46 @@ it('can delete users using action class from edit page', function (): void {
 
     $this->assertSoftDeleted($user);
 });
+
+it('can view user details', function (): void {
+    $user = User::factory()->create([
+        'name' => 'Viewed User',
+        'email' => 'viewed@example.com',
+    ]);
+
+    Livewire::test(ViewUser::class, [
+        'record' => $user->getRouteKey(),
+    ])
+        ->assertSuccessful()
+        ->assertSee('Viewed User')
+        ->assertSee('viewed@example.com');
+});
+
+it('shows only active users by default', function (): void {
+    $deletedUser = User::factory()->create(['deleted_at' => now()]);
+    $anonymizedUser = User::factory()->create(['anonymized_at' => now(), 'deleted_at' => now()]);
+
+    Livewire::test(ListUsers::class)
+        ->assertCanSeeTableRecords([auth()->user()])
+        ->assertCanNotSeeTableRecords([$deletedUser, $anonymizedUser]);
+});
+
+it('can filter users by status', function (string $status): void {
+    $activeUser = auth()->user();
+    $deletedUser = User::factory()->create(['deleted_at' => now()]);
+    $anonymizedUser = User::factory()->create(['anonymized_at' => now(), 'deleted_at' => now()]);
+
+    $records = [
+        'active' => $activeUser,
+        'deleted' => $deletedUser,
+        'anonymized' => $anonymizedUser,
+    ];
+
+    $expected = $records[$status];
+    $excluded = collect($records)->except($status)->values()->all();
+
+    Livewire::test(ListUsers::class)
+        ->filterTable('status', $status)
+        ->assertCanSeeTableRecords([$expected])
+        ->assertCanNotSeeTableRecords($excluded);
+})->with(['active', 'deleted', 'anonymized']);

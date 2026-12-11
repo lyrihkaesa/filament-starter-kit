@@ -2,24 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Filament;
+use App\Data\DeviceInfo;
 
-use App\Filament\Pages\Auth\EditProfile;
-use ReflectionClass;
-use Tests\TestCase;
-
-pest()->extend(TestCase::class);
-
-it('can detect various user agents using Matomo device-detector', function (
+it('parses user agents into normalized device types and labels', function (
     string $userAgent,
     string $expectedType,
     string $expectedLabelContains,
 ): void {
-    $reflection = new ReflectionClass(EditProfile::class);
-    $method = $reflection->getMethod('parseUserAgent');
-
-    $page = new EditProfile();
-    $result = $method->invoke($page, $userAgent);
+    $result = DeviceInfo::parseUserAgent($userAgent);
 
     expect($result['type'])->toBe($expectedType)
         ->and($result['label'])->toContain($expectedLabelContains);
@@ -48,8 +38,16 @@ it('can detect various user agents using Matomo device-detector', function (
         'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
         'mobile_app', 'iOS',
     ],
+    'Bot agent' => [
+        'Googlebot/2.1 (+http://www.google.com/bot.html)',
+        'api_client', 'Unknown',
+    ],
+    'API client agent (curl)' => [
+        'curl/8.5.0',
+        'api_client', 'curl',
+    ],
     'Unknown/empty agent' => [
         '',
-        'api_client', 'Unknown',
+        'api_client', 'Unknown Device',
     ],
 ]);

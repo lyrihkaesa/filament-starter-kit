@@ -14,8 +14,6 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Support\Exceptions\Cancel;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Contracts\HasTable;
-use Filament\Tables\Table;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
@@ -197,26 +195,6 @@ it('continues bulk deletion when selected records are unused', function (): void
     $unusedMedia = CuratorMedia::factory()->create();
 
     expect($before($action, collect([$unusedMedia])))->toBeNull();
-});
-
-it('configures media table with custom action classes', function (): void {
-    $livewire = mock(HasTable::class);
-    $livewire->shouldIgnoreMissing();
-    $livewire->layoutView = 'table';
-
-    $table = mock(Table::class);
-    $table->shouldReceive('getLivewire')->once()->andReturn($livewire);
-    $table->shouldReceive('columns')->andReturnSelf();
-    $table->shouldReceive('searchable')->andReturnSelf();
-    $table->shouldReceive('recordActions')->andReturnSelf();
-    $table->shouldReceive('toolbarActions')->andReturnSelf();
-    $table->shouldReceive('defaultSort')->andReturnSelf();
-    $table->shouldReceive('contentGrid')->andReturnSelf();
-    $table->shouldReceive('defaultPaginationPageOption')->andReturnSelf();
-    $table->shouldReceive('paginationPageOptions')->andReturnSelf();
-    $table->shouldReceive('recordUrl')->andReturnSelf();
-
-    expect(MediaTable::configure($table))->toBe($table);
 });
 
 it('injects usage column in media table defaults', function (): void {

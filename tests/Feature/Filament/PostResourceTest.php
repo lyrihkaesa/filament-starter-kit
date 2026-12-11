@@ -7,6 +7,7 @@ namespace Tests\Feature\Filament;
 use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
+use App\Filament\Resources\Posts\Pages\ViewPost;
 use App\Models\CuratorMedia;
 use App\Models\CuratorMediaUsage;
 use App\Models\Post;
@@ -165,4 +166,18 @@ it('can delete posts from edit page', function (): void {
     $this->assertDatabaseMissing('posts', [
         'id' => $post->id,
     ]);
+});
+
+it('can view post details', function (): void {
+    $post = Post::factory()->create([
+        'title' => 'Viewable Post Title',
+        'content' => '<p>Viewable Post Body</p>',
+    ]);
+
+    Livewire::test(ViewPost::class, [
+        'record' => $post->getRouteKey(),
+    ])
+        ->assertSuccessful()
+        ->assertSee('Viewable Post Title')
+        ->assertSee('Viewable Post Body');
 });

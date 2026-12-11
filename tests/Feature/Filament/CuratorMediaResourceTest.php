@@ -57,3 +57,24 @@ it('disables deleting used curator media from the edit page', function (): void 
 
     expect($page->getSubheading())->toBe($media->getDeletionBlockedMessage());
 });
+
+it('slugifies media name when updating media from edit page', function (): void {
+    /** @var User $user */
+    $user = auth()->user();
+
+    $media = CuratorMedia::factory()->create([
+        'created_by' => $user->id,
+        'name' => 'original-name',
+    ]);
+
+    Livewire::test(EditMedia::class, [
+        'record' => $media->getRouteKey(),
+    ])
+        ->fillForm([
+            'name' => 'Media Hero Banner',
+        ])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($media->refresh()->name)->toBe('media-hero-banner');
+});

@@ -35,16 +35,19 @@ it('index post request authorize handles token ability and policy checks', funct
 });
 
 it('index post request returns rules and prepares default pagination', function (): void {
+    $user = User::factory()->create();
+    $user->assignRole('super_admin');
+    $this->actingAs($user);
+
     $request = IndexPostRequest::create('/api/v1/posts', 'GET');
+    $request->setContainer($this->app)
+        ->setRedirector(resolve('redirect'))
+        ->setUserResolver(static fn (): User => $user);
 
-    $rules = $request->rules();
+    $request->validateResolved();
 
-    expect($rules)->toHaveKeys(['pagination', 'per_page', 'page', 'cursor']);
-
-    $method = new ReflectionMethod(IndexPostRequest::class, 'prepareForValidation');
-    $method->invoke($request);
-
-    expect($request->input('pagination'))->toBe('page');
+    expect($request->rules())->toHaveKeys(['pagination', 'per_page', 'page', 'cursor'])
+        ->and($request->validated('pagination'))->toBe('page');
 });
 
 it('store post request authorize handles token ability and policy checks', function (): void {

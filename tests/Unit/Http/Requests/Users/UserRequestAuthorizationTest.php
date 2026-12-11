@@ -57,19 +57,20 @@ it('index user request handles token ability and policy checks', function (): vo
 });
 
 it('index user request returns rules and prepares default pagination', function (): void {
+    $user = User::factory()->create();
+    Permission::findOrCreate('ViewAny:User', 'web');
+    $user->givePermissionTo('ViewAny:User');
+    $this->actingAs($user);
+
     $request = IndexUserRequest::create('/api/v1/users', 'GET');
+    $request->setContainer($this->app)
+        ->setRedirector(resolve('redirect'))
+        ->setUserResolver(static fn (): User => $user);
 
-    expect($request->rules())->toHaveKeys([
-        'pagination',
-        'per_page',
-        'page',
-        'cursor',
-    ]);
+    $request->validateResolved();
 
-    $method = new ReflectionMethod(IndexUserRequest::class, 'prepareForValidation');
-    $method->invoke($request);
-
-    expect($request->input('pagination'))->toBe('page');
+    expect($request->rules())->toHaveKeys(['pagination', 'per_page', 'page', 'cursor'])
+        ->and($request->validated('pagination'))->toBe('page');
 });
 
 it('update user request denies when the bound route parameter is not a user model', function (): void {
