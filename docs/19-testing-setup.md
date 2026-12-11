@@ -127,7 +127,7 @@ arch('controllers')
 
 ## Bagian 3: Browser Testing (Pest Browser Plugin)
 
-Starter kit ini mendukung pengujian browser menggunakan [Pest 4's browser plugin](https://pestphp.com/docs/browser-testing). Pengujian browser memungkinkan Anda mensimulasikan interaksi pengguna asli dalam browser (klik, ketik, scroll, dll.).
+Starter kit ini mendukung pengujian browser menggunakan [Pest 5's browser plugin](https://pestphp.com/docs/browser-testing). Pengujian browser memungkinkan Anda mensimulasikan interaksi pengguna asli dalam browser (klik, ketik, scroll, dll.).
 
 ### Instalasi
 

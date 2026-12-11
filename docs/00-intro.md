@@ -63,9 +63,11 @@ Di fase production, menebak-nebak apakah *update* baru akan memecahkan sistem la
 
 Beberapa komponen utama yang dipakai:
 
+- PHP 8.5
 - Laravel 13
 - Filament 5
 - Livewire 4
+- Vite 8
 - Laravel Sanctum (Mobile API Authentication)
 - Dedoc Scramble (Interactive OpenAPI Documentation)
 - Laravel Head (`laravel/head` - Document Head & SEO Manager)
@@ -115,7 +117,7 @@ Hasilnya: ketika aturan bisnis berubah, Anda tahu harus membuka file yang mana.
 
 ## Install Baru dengan Laravel Installer
 
-1. Pastikan [Laravel Installer](https://laravel.com/docs/12.x/installation#installing-php) sudah tersedia.
+1. Pastikan [Laravel Installer](https://laravel.com/docs/13.x/installation#installing-php) sudah tersedia.
 
 Jika Anda memakai **Laravel Herd**, biasanya `Laravel Installer` sudah ikut tersedia. Untuk mengeceknya:
 
@@ -217,3 +219,5 @@ Setelah memahami delapan dokumen di atas, Anda sudah bisa memahami "cara pikir" 
 | 24 | `24-laravel-boost-ai-coding-guidelines.md` | Laravel Boost & panduan AI coding |
 | 25 | `25-creating-new-module.md` | Tutorial: Membuat Modul Baru dari Nol ⭐ |
 | 26 | `26-production-deployment.md` | Panduan Production Deployment ⭐ |
+| 33 | `33-laravel-head.md` | SEO & Document Head dengan Laravel Head |
+| 34 | `34-lerd-local-development.md` | Local Development dengan Lerd (Linux, macOS, Windows) |

@@ -2,7 +2,7 @@
 
 Project ini menggunakan tiga tool kualitas kode yang saling melengkapi:
 
-- **[Laravel Pint](https://laravel.com/docs/12.x/pint)** — formatter otomatis untuk gaya penulisan PHP
+- **[Laravel Pint](https://laravel.com/docs/13.x/pint)** — formatter otomatis untuk gaya penulisan PHP
 - **[Larastan](https://github.com/nunomaduro/larastan)** — static analysis / type checking
 - **[Rector](https://github.com/rectorphp/rector)** — automated refactoring
 

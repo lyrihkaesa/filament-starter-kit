@@ -93,7 +93,7 @@ Tanpa konteks seperti ini, AI sering menghasilkan hal-hal seperti:
 
 Dengan Boost, AI lebih tahu:
 
-- project ini Laravel 12
+- project ini Laravel 13
 - Filament yang dipakai versi 5
 - Livewire yang dipakai versi 4
 - testing memakai Pest
@@ -155,7 +155,7 @@ Kalau AI mengerjakan task terkait Livewire, testing Pest, atau Tailwind, hasilny
 Kalau Anda meminta AI menulis test untuk action atau feature, Boost akan membantu memberi konteks bahwa project ini memakai:
 
 - Pest
-- Laravel 12
+- Laravel 13
 - pola testing yang sesuai project
 
 Lalu skill `pest-testing` ikut membantu mempersempit gaya solusi yang diberikan.
