@@ -19,6 +19,7 @@
         </include>
     </source>
     <php>
+        <ini name="memory_limit" value="512M"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_KEY" value="base64:kUS/RmP3/8Duct3vKaDi3DL30mslGM8zb/VKeDfkv7M="/>
         <env name="APP_DEBUG" value="true"/>
