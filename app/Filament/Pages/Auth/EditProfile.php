@@ -12,7 +12,6 @@ use App\Data\DeviceInfo;
 use App\Filament\Forms\Components\CuratorFileUpload;
 use App\Models\PersonalAccessToken;
 use App\Models\User;
-use DeviceDetector\DeviceDetector;
 use Filament\Actions\Action;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Facades\Filament;
@@ -449,7 +448,7 @@ final class EditProfile extends BaseEditProfile implements HasSchemas
                 $ip = $session->ip_address ?? '';
 
                 $userAgent = is_string($session->user_agent) ? $session->user_agent : '';
-                $parsed = $this->parseUserAgent($userAgent);
+                $parsed = DeviceInfo::parseUserAgent($userAgent);
 
                 /** @var scalar $activity */
                 $activity = $session->last_activity ?? 0;
@@ -486,7 +485,7 @@ final class EditProfile extends BaseEditProfile implements HasSchemas
             ->get()
             ->map(function (PersonalAccessToken $token): DeviceInfo {
                 $userAgent = is_string($token->user_agent) ? $token->user_agent : '';
-                $parsed = $this->parseUserAgent($userAgent);
+                $parsed = DeviceInfo::parseUserAgent($userAgent);
 
                 $lastActive = $token->last_used_at
                     ? $token->last_used_at->diffForHumans()
@@ -516,46 +515,6 @@ final class EditProfile extends BaseEditProfile implements HasSchemas
         }
 
         return $name;
-    }
-
-    /**
-     * Parse a User-Agent string using DeviceDetector and return a normalized type and label.
-     *
-     * @return array{type: 'web_session'|'mobile_app'|'desktop_app'|'api_client', label: string}
-     */
-    private function parseUserAgent(string $userAgent): array
-    {
-        if ($userAgent === '') {
-            return ['type' => 'api_client', 'label' => 'Unknown Device'];
-        }
-
-        $detector = new DeviceDetector($userAgent);
-        $detector->parse();
-
-        $client = $detector->getClient();
-        $os = $detector->getOs();
-
-        $clientName = is_array($client) && is_string($client['name'] ?? null) ? $client['name'] : 'Unknown';
-        $osName = is_array($os) && is_string($os['name'] ?? null) ? $os['name'] : 'Unknown';
-
-        $isBot = $detector->isBot();
-
-        if ($isBot) {
-            return ['type' => 'api_client', 'label' => $clientName];
-        }
-
-        if ($detector->isMobile()) {
-            return ['type' => 'mobile_app', 'label' => sprintf('%s on %s', $clientName, $osName)];
-        }
-
-        // DeviceDetector identifies browser-based clients; non-browser clients are API clients.
-        $clientType = is_array($client) && is_string($client['type'] ?? null) ? $client['type'] : '';
-
-        if (in_array($clientType, ['browser', ''], true)) {
-            return ['type' => 'web_session', 'label' => sprintf('%s on %s', $clientName, $osName)];
-        }
-
-        return ['type' => 'api_client', 'label' => sprintf('%s on %s', $clientName, $osName)];
     }
 
     // @codeCoverageIgnoreEnd

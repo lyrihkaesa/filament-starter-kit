@@ -16,8 +16,6 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Container\Attributes\CurrentUser;
-use Illuminate\Contracts\Pagination\CursorPaginator;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -41,7 +39,8 @@ final class PostController
             ? $query->cursorPaginate($perPage, ['*'], 'cursor', $cursor)->withQueryString()
             : $query->paginate($perPage)->withQueryString();
 
-        $items = $this->collectionItems($posts);
+        /** @var Collection<int, Post> $items */
+        $items = collect($posts->items())->values();
         $itemCapabilities = $this->capabilitiesForPosts($user, $items);
         $collectionCapabilities = [
             'create' => $this->canPerform($user, 'posts:create', 'create'),
@@ -159,24 +158,5 @@ final class PostController
         return $subject instanceof Post
             ? $gate->allows($policyAbility, $subject)
             : $gate->allows($policyAbility, Post::class);
-    }
-
-    /**
-     * @param  LengthAwarePaginator<int, Post>|CursorPaginator<int, Post>  $paginator
-     * @return Collection<int, Post>
-     */
-    private function collectionItems(LengthAwarePaginator|CursorPaginator $paginator): Collection
-    {
-        if (method_exists($paginator, 'getCollection')) {
-            /** @var Collection<int, Post> $items */
-            $items = $paginator->getCollection();
-
-            return $items;
-        }
-
-        /** @var Collection<int, Post> $items */
-        $items = collect([]);
-
-        return $items;
     }
 }
