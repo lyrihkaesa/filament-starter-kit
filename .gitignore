@@ -24,4 +24,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 .devdbrc
+.lerd.local.yaml
 .playwright-mcp/*
