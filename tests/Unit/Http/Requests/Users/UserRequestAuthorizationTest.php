@@ -8,6 +8,7 @@ use App\Http\Requests\Users\UpdateUserRequest;
 use App\Models\Permission;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Redirector;
 use Illuminate\Routing\Route;
 use Tests\TestCase;
 
@@ -64,7 +65,7 @@ it('index user request returns rules and prepares default pagination', function 
 
     $request = IndexUserRequest::create('/api/v1/users', 'GET');
     $request->setContainer($this->app)
-        ->setRedirector(resolve('redirect'))
+        ->setRedirector(resolve(Redirector::class))
         ->setUserResolver(static fn (): User => $user);
 
     $request->validateResolved();

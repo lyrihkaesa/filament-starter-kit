@@ -81,7 +81,7 @@ it('creates post via api and syncs curator media usage through actions', functio
     $this->assertDatabaseHas('curator_media_usages', [
         'curator_media_id' => $media->id,
         'model_id' => $postId,
-        'model_type' => (new Post())->getMorphClass(),
+        'model_type' => new Post()->getMorphClass(),
         'field_name' => 'thumbnail_curator_id',
     ]);
 });

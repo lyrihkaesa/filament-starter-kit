@@ -39,7 +39,7 @@ function setConsoleStateForCuratorMediaScopeTest(bool $state): void
 function applyScopeAndGetMediaIds(): array
 {
     $builder = CuratorMedia::query()->withoutGlobalScopes();
-    (new CuratorMediaScope())->apply($builder, new CuratorMedia);
+    new CuratorMediaScope()->apply($builder, new CuratorMedia);
 
     return $builder->pluck('id')->all();
 }

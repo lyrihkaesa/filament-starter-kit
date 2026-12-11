@@ -12,7 +12,7 @@ it('falls back to false item capabilities in PostCollection when not explicitly 
     $post = Post::factory()->create();
     $post->setRelation('thumbnailCurator', null);
 
-    $items = (new PostCollection(collect([$post])))->toArray(Request::create('/api/v1/posts'));
+    $items = new PostCollection(collect([$post]))->toArray(Request::create('/api/v1/posts'));
 
     expect($items)->toHaveCount(1)
         ->and($items[0]['can'])->toBe([
@@ -26,7 +26,7 @@ it('falls back to false item capabilities in UserCollection when not explicitly 
     $user = User::factory()->create();
     $user->setRelation('avatarMedia', null);
 
-    $items = (new UserCollection(collect([$user])))->toArray(Request::create('/api/v1/users'));
+    $items = new UserCollection(collect([$user]))->toArray(Request::create('/api/v1/users'));
 
     expect($items)->toHaveCount(1)
         ->and($items[0]['can'])->toBe([

@@ -9,6 +9,7 @@ use App\Models\Post;
 use App\Models\User;
 use Database\Seeders\ShieldSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Redirector;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)->use(RefreshDatabase::class);
@@ -41,7 +42,7 @@ it('index post request returns rules and prepares default pagination', function 
 
     $request = IndexPostRequest::create('/api/v1/posts', 'GET');
     $request->setContainer($this->app)
-        ->setRedirector(resolve('redirect'))
+        ->setRedirector(resolve(Redirector::class))
         ->setUserResolver(static fn (): User => $user);
 
     $request->validateResolved();

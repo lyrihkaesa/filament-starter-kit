@@ -84,7 +84,7 @@ it('can create posts with curator thumbnail', function (): void {
     $this->assertDatabaseHas('curator_media_usages', [
         'curator_media_id' => $media->getKey(),
         'model_id' => Post::query()->where('slug', 'post-with-curator-thumbnail')->value('id'),
-        'model_type' => (new Post())->getMorphClass(),
+        'model_type' => new Post()->getMorphClass(),
         'field_name' => 'thumbnail_curator_id',
     ]);
 });

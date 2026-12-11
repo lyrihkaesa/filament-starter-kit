@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Carbon;
+
 arch()->preset()->php();
 arch()->preset()->strict()->ignoring([
     'App\Filament',
@@ -18,3 +20,10 @@ arch()->preset()->security()->ignoring([
 arch('controllers')
     ->expect('App\Http\Controllers')
     ->not->toBeUsed();
+
+arch('immutable carbon')
+    ->expect('App')
+    ->not->toUse([
+        Carbon::class,
+        \Carbon\Carbon::class,
+    ]);
